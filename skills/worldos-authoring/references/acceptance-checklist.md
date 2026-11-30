@@ -53,7 +53,7 @@ Use this checklist before creating or updating a world.
 
 ## Localization and player safety
 
-- [ ] Player-visible copy uses generic `i18n[locale]` overlays.
+- [ ] Player-visible copy uses generic `i18n[locale]` overlays keyed by stable ID (characters by character ID, setup fields by key, App array items by item ID), with no `incomplete_locale_overlay` or `i18n_overlay_shape` warnings for authored locales.
 - [ ] `get_owned_world.localizationStatus` reports the intended locales ready, no missing world/App fields, and `consistent: true`. A world below the translation threshold may intentionally stay single-language.
 - [ ] `request_world_localization` was used only for a world at or above the translation threshold, or an official world; below it, any extra locales were authored directly as `config.i18n[locale]` overlays.
 - [ ] A requested localization repair was polled to completion; a queued or retrying job was not reported as finished.
