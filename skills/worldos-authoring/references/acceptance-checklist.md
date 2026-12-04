@@ -84,6 +84,7 @@ Use this section only when the user explicitly requested publication.
 
 - [ ] The exact target world and intended release visibility were explicitly confirmed by the user.
 - [ ] If a cover was requested, signed-upload completion succeeded and the stable HTTPS URL appears in the world; a missing optional cover warning was discussed rather than converted into a blocker.
+- [ ] Every requested localized cover completed for the intended locale and appears as active in `list_world_covers`; locales without one were left on the main cover on purpose.
 - [ ] `validate_world_for_publish` returned `ready: true` under the same ownership, moderation, subscription, and content rules as the editor.
 - [ ] The publish call uses the exact latest `updatedAt` and required literal confirmation.
 - [ ] The user was told that publication makes the world public, later direct edits preserve public visibility and advance its immutable version, and existing saves stay pinned until the player accepts an update.
