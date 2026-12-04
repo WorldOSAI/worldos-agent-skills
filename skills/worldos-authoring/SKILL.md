@@ -1,6 +1,6 @@
 ---
 name: worldos-authoring
-description: Create, remix, inspect, validate, directly update, or explicitly publish an owned WorldOS Simulation through the WorldOS MCP. Use when a user wants to design a new world, select and configure WorldOS apps, author characters and opening state, remix an existing world, edit an owned unpublished or published world, upload its cover, or publish it after review without using a code repository or database access.
+description: Create, remix, inspect, validate, directly update, or explicitly publish an owned WorldOS Simulation through the WorldOS MCP. Use when a user wants to design a new world, select and configure WorldOS apps, author characters and opening state, remix an existing world, edit an owned unpublished or published world, upload its cover (including per-language covers), or publish it after review without using a code repository or database access.
 ---
 
 # WorldOS Authoring
@@ -71,6 +71,17 @@ Do not put `windows`, `windowsRef`, or `mobileLayout` in `create_world`, `update
 5. Fetch the world again and verify `config.coverImage` and the new `updatedAt`.
 
 The completion tool validates and moderates the file, then directly attaches its public URL to the owned world. JPEG, PNG, and WebP inputs normalize to WebP; GIF and video inputs remain in their original supported format. A failed completion must not be described as uploaded or attached. Fetch a fresh version before retrying after a conflict.
+
+### Localized covers
+
+When the live contract reports the `localizedWorldCovers` feature, a world can carry one still-image cover per shipped locale (for example a cover with Japanese title text for Japanese players) in addition to its main cover. Every other language keeps the main cover. Treat the main cover as canonical whatever its language; an English cover is a locale cover like any other.
+
+1. Make sure the main cover is set first; a localized cover only replaces an existing one.
+2. Call `create_world_cover_upload` with `locale` and a JPEG, PNG, or WebP content type (localized covers cannot be GIF or video).
+3. Upload with HTTP `PUT`, then call `complete_world_cover_upload` with the returned path and the exact current world version. The path already names the locale; pass `locale` again only as a check.
+4. Call `list_world_covers` and verify the locale's entry and the new `updatedAt`.
+
+Use `remove_world_localized_cover` with the exact `updatedAt` to drop a locale's cover so that locale falls back to the main cover. Manage localized covers only with these tools; do not write `config.coverMedia` in `patch_world` or `update_world`, and do not put cover images in `config.i18n`, which holds translated text only.
 
 ### Upload other world assets
 
