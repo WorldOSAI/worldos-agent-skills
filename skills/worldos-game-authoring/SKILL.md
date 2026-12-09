@@ -13,6 +13,6 @@ A Game is a self-contained web game that WorldOS hosts full screen, with its own
 4. Upload the build output: `upload_gameapp_version` (inline, 4 MB) or `create_gameapp_version_upload` → PUT files → `complete_gameapp_version_upload`. For a game the creator already hosts: `upload_gameapp_url`.
 5. Read the result. `submitted: true` means the game is now public. Otherwise it stays a private draft and `missing` lists what to fix: page items via `update_gameapp`, build items via a new version.
 
-Rules in brief: at least 100 KB of the game's own code and 1 MB in total; engines, libraries, and base64 written into code do not count. An upload that meets every rule goes public at once, so confirm with the creator before uploading the final build. The game reaches the home page after the creator plays it for 10 minutes.
+Rules in brief: at least 90 KB of game logic (code with its comments, strings, and text taken out) and 1 MB of files the game actually loads; engines, libraries, cover images, and files the code never names do not count. An upload that meets every rule goes public at once, so confirm with the creator before uploading the final build. The game reaches the home page after the creator plays it for 10 minutes.
 
 Call `publish_gameapp` only when the creator asks (an earlier version, or `listed: false`). Check `list_owned_gameapps` before retrying a failed create. Report tool failures with `report_issue`.
