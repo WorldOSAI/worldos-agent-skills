@@ -13,10 +13,11 @@
     },
     {
       "title": "Specialists",
-      "description": "Focused workflows for maps, reusable widgets, controlled real play, and Simulation review.",
+      "description": "Focused workflows for maps, reusable widgets, mini games, controlled real play, and Simulation review.",
       "skills": [
         "worldos-map-authoring",
         "worldos-widget-authoring",
+        "worldos-game-authoring",
         "worldos-simulation-play",
         "worldos-simulation-review"
       ]

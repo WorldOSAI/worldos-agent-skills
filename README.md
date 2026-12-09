@@ -40,6 +40,7 @@ The skill reads the live WorldOS authoring contract, discovers suitable apps, dr
 - Remixable worlds with characters, chats, stats, inventory, quests, time, social feeds, calendars, email, maps, and other WorldOS apps.
 - Region maps with coherent geometry, factions, territorial ownership, labels, and markers.
 - Public reusable widgets when the existing WorldOS app catalog does not fit.
+- Self-contained web mini games, with or without WorldOS AI, uploaded and submitted for moderator review.
 - Controlled real-save regression runs through the normal player, billing, counter, and statistics path.
 - Read-only playtest reviews covering pacing, persistence, character behavior, and cross-app consistency.
 
@@ -52,6 +53,7 @@ The skill reads the live WorldOS authoring contract, discovers suitable apps, dr
 | [`worldos-pax-adaptation`](skills/worldos-pax-adaptation/SKILL.md) | Adapt versioned Pax Historia worlds into playable unpublished WorldOS Simulations with explicit persistent state. |
 | [`worldos-map-authoring`](skills/worldos-map-authoring/SKILL.md) | Build, remix, and review region maps or tile maps with coherent geometry, terrain, ownership, labels, and markers. |
 | [`worldos-widget-authoring`](skills/worldos-widget-authoring/SKILL.md) | Create and update public reusable WorldOS UGC widgets when no existing app fits. |
+| [`worldos-game-authoring`](skills/worldos-game-authoring/SKILL.md) | Build, upload, play-test, and submit WorldOS Games: web mini games with or without WorldOS AI, or a game the creator already hosts. |
 | [`worldos-simulation-play`](skills/worldos-simulation-play/SKILL.md) | Create a formal owned save and run bounded real turns through the normal player path. |
 | [`worldos-simulation-review`](skills/worldos-simulation-review/SKILL.md) | Inspect owned saves and turn history read-only to evaluate whether a Simulation behaves as designed. |
 
@@ -132,6 +134,7 @@ skills/
   worldos-pax-adaptation/
   worldos-map-authoring/
   worldos-widget-authoring/
+  worldos-game-authoring/
   worldos-simulation-play/
   worldos-simulation-review/
 examples/
