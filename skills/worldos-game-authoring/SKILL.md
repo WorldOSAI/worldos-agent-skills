@@ -8,10 +8,11 @@ description: Build, upload, and publish a WorldOS Game (a self-contained web min
 A Game is a self-contained web game that WorldOS hosts full screen, with its own world page. It may use WorldOS AI and cloud saves through the `WS.*` SDK.
 
 1. Call `get_game_sdk_guide` first. It is authoritative for the SDK, sandbox, file limits, and the publishing rules; follow it over this file.
-2. Build the finished game: bundle every file (no CDNs or external fonts), add a viewport tag, and show text in `WS.locale`.
-3. `create_gameapp` with title, tagline, `introMd` (300+ characters), and `coverUrl`.
-4. Upload the build output: `upload_gameapp_version` (inline, 4 MB) or `create_gameapp_version_upload` → PUT files → `complete_gameapp_version_upload`. For a game the creator already hosts: `upload_gameapp_url`.
-5. Read the result. `submitted: true` means the game is now public. Otherwise it stays a private draft and `missing` lists what to fix: page items via `update_gameapp`, build items via a new version.
+2. Design before coding: write a one-page plan (goal, core loop, content, difficulty, screens, art style) and agree it with the creator.
+3. Before writing code, read the craft skills with `get_game_craft_skill`: `game-feel`, `game-ui-ux`, `audio-design`, plus the game's genre and engine skill (the guide lists them). Apply them while building, in small steps with the guide's test loop: bundle every file (no CDNs or external fonts), add a viewport tag, show text in `WS.locale`, and ship the cover image as `cover.webp` (or `.png`/`.jpg`) at the build's root; cover links are refused.
+4. Before uploading, check the game against every item of the guide's "How to build a finished game" bar. `create_gameapp` with title, tagline, and `introMd` (300+ characters).
+5. Upload the build output: `upload_gameapp_version` (inline, 4 MB) or `create_gameapp_version_upload` → PUT files → `complete_gameapp_version_upload`. For a game the creator already hosts: `upload_gameapp_url`.
+6. Read the result. `submitted: true` means the game is now public. Otherwise it stays a private draft and `missing` lists what to fix: page items via `update_gameapp`, build items via a new version.
 
 Rules in brief: at least 90 KB of game logic (code with its comments, strings, and text taken out) and 1 MB of files the game actually loads; engines, libraries, cover images, and files the code never names do not count. An upload that meets every rule goes public at once, so confirm with the creator before uploading the final build. The game reaches the home page after the creator plays it for 10 minutes.
 
