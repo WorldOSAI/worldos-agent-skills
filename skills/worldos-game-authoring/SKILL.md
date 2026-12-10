@@ -7,7 +7,7 @@ description: Build, upload, and publish a WorldOS Game (a self-contained web min
 
 A Game is a self-contained web game that WorldOS hosts full screen, with its own world page. It may use WorldOS AI and cloud saves through the `WS.*` SDK.
 
-1. Call `get_game_sdk_guide` first. It is authoritative for the SDK, sandbox, file limits, and the publishing rules; follow it over this file.
+1. Call `get_game_sdk_guide` first. It is authoritative for the SDK, sandbox, file limits, and the publishing rules; follow it over this file. Before uploading, check the game against its "Making it a finished game" checklist.
 2. Build the finished game: bundle every file (no CDNs or external fonts), add a viewport tag, and show text in `WS.locale`.
 3. `create_gameapp` with title, tagline, `introMd` (300+ characters), and `coverUrl`.
 4. Upload the build output: `upload_gameapp_version` (inline, 4 MB) or `create_gameapp_version_upload` → PUT files → `complete_gameapp_version_upload`. For a game the creator already hosts: `upload_gameapp_url`.
