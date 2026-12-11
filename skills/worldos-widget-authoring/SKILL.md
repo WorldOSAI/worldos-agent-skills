@@ -55,15 +55,12 @@ When the widget needs player-visible world data, an installed official capabilit
 
 ## Localize the complete interface
 
-Every create or update candidate must implement all UI locales required by the live draft schema. Currently that means setting `langs` to all five WorldOS locales — `en`, `zh`, `es`, `ja`, and `ko` — and writing every visible interface string in one per-locale dictionary selected through `WS.locale`. Write all five from the first draft: create and update refuse a widget that is missing any of them, so a three-language draft only costs a rejected round trip. The tool descriptions name the live locale set; follow them if it has grown.
+Write every visible interface string in one per-locale dictionary selected through `WS.locale`, and set `langs` to the locales that dictionary implements. The live create schema requires `en` plus the language of the person you are building for (an English-speaking creator lists just `en`); the supported locale ids are `en`, `es`, `zh`, `ja`, `ko`, `pt`, `fr`, and `de`, and the tool schema names the live set if it has grown. More declared languages are welcome but not required: WorldOS adds the remaining languages from the `en` block when a world that installs the widget is translated, so write a clear, complete `en` block and the creator's language naturally, key for key. Keep the dictionary object and the `DICTS[WS.locale]` lookup even when only `en` exists, so languages can be added later.
 
 ```js
 const DICTS = {
   en: { title: "Bounty Board", accept: "Accept", empty: "No bounties yet." },
-  es: { title: "Tablón de Encargos", accept: "Aceptar", empty: "Aún no hay encargos." },
   zh: { title: "悬赏板", accept: "接受", empty: "暂无悬赏。" },
-  ja: { title: "依頼掲示板", accept: "引き受ける", empty: "まだ依頼はありません。" },
-  ko: { title: "현상금 게시판", accept: "수락", empty: "아직 현상금 의뢰가 없어요." },
 };
 const L = DICTS[WS.locale] || DICTS.en;
 ```
@@ -72,7 +69,16 @@ Route headings, app and logo titles, `<title>`, buttons, labels, empty states, p
 
 Render content from `WS.state` as authored. The Simulation writes it, so make that possible in the player's language: in the App `prompt`, tell the Simulation to write every player-visible value (names of entries, notes, reports, statuses shown to the player) in the player's language, and keep the values the widget compares, groups or sorts by as language-neutral ids (`"status": "in_progress"`, `"group": "self.core"`) whose labels come from the dictionary. Never make the widget's logic depend on display text in one language — a widget that groups rows by Chinese prefixes forces the Simulation to keep writing Chinese for every player. Write display text in `defaultConfig` once, in one natural source language, and give every object in a localizable array a stable `id`; the platform generates complete default-seed overlays before the public App is saved.
 
-`validate_app_draft` runs a deterministic multilingual inspection in addition to structural checks: every script must parse, each declared locale needs a dictionary block that mirrors `en`, and visible copy outside the dictionary is reported. Repair every `unlocalized_ui_copy` result before create or update. App Market name, tagline, and description translations are generated and persisted automatically by the MCP write; do not invent a separate store-copy overlay in the draft.
+Built-in catalogs hardcoded in the script — species or races, classes, item or card lists, skills, enum display names, anything the widget defines itself and shows — are visible copy too. Never give them names in one language only: `{ id: "treant", ja: "トレント" }` shows Japanese to every player. Keep the stable id in the catalog and put each name in every language's dictionary block, then resolve it by id; or move the catalog into `defaultConfig`, whose text the platform translates.
+
+```js
+const RACES = [{ id: "treant" }, { id: "dwarf" }, { id: "nymph" }];
+DICTS.en.races = { treant: "Treant", dwarf: "Dwarf", nymph: "Nymph" };
+DICTS.zh.races = { treant: "树人", dwarf: "矮人", nymph: "宁芙" };
+const raceName = (r) => L.races[r.id];
+```
+
+`validate_app_draft` runs a deterministic multilingual lint — no model call — in addition to structural checks: every script must parse, each declared locale needs a dictionary block that mirrors `en`, copy left in the markup (text nodes and `placeholder`, `title`, or `aria-label` attributes) is reported, and so is a script catalog of entries named in a single language. Each of these comes back as an `unlocalized_ui_copy` or `script_syntax` error; repair every one before create or update, because create and update run the same gate. App Market name, tagline, and description translations are generated and persisted automatically by the MCP write; do not invent a separate store-copy overlay in the draft.
 
 ## Respect the sandbox
 
@@ -134,7 +140,7 @@ Every new or updated widget carries a versioned, typed App Contract:
 
 Use only the restricted schema dialect described in [references/widget-sdk-v2.md](references/widget-sdk-v2.md). When `stateSchema` is absent, validation infers a strict version-1 schema from `defaultConfig.data`; write an explicit schema whenever fields are optional or need enums or bounds.
 
-Set `langs` to every locale required by the live schema and ensure the HTML actually implements each declared dictionary. A declaration without matching UI copy is invalid.
+Set `langs` to the locales the HTML implements — at least `en` and the creator's language on create — and ensure each declared dictionary is complete. A declaration without matching UI copy is invalid.
 
 ## Validate before writing
 
@@ -151,7 +157,7 @@ When the widget displays world data, call `infer_app_data_requirements` before w
 - oversized content;
 - incomplete metadata or configuration guidance.
 
-Also repair every multilingual error, including missing locale dictionaries, visible strings outside the dictionary, or an unavailable localization inspection. Do not downgrade an MCP-authored widget to a single-language draft.
+Also repair every multilingual error, including missing locale dictionaries, visible strings outside the dictionary, and catalogs named in a single language. Do not drop a language the draft already declares.
 
 Do not create or update a widget that fails validation.
 
@@ -167,7 +173,7 @@ Use `create_app_draft` with a stable idempotency key. Reuse the key only to retr
 2. Call `get_owned_app` and retain the full draft and exact `updatedAt`.
 3. Preserve untouched fields while applying the intended change.
 4. If the displayed world data changes, call `infer_app_data_requirements` again and replace the read set and SDK calls together.
-5. If the fetched legacy draft declares fewer than the required locales, add the missing dictionaries and replace `langs` with the complete current set.
+5. Keep every locale the fetched draft declares and its dictionary block; when the change adds visible copy, add it to every declared block (including names in script catalogs).
 6. Re-run `run_app_contract_tests` and `validate_app_draft` on the complete candidate.
 7. Call `update_app_draft` with the exact version.
 8. Fetch the app again and verify the new version, locale declarations, and persisted contract.
