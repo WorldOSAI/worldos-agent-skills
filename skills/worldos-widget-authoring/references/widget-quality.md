@@ -46,10 +46,11 @@
 
 ## Interface localization
 
-- [ ] `langs` contains every locale required by the live schema (all five currently: `en`, `zh`, `es`, `ja`, `ko`), and each has a complete dictionary block.
+- [ ] `langs` contains `en` plus the creator's language (or just `en` for an English-speaking creator), as the live schema requires, and each declared locale has a complete dictionary block.
 - [ ] The HTML reads `WS.locale` and selects a complete per-locale UI dictionary.
 - [ ] Titles, controls, placeholders, options, states, notifications, accessibility text, and visible fallbacks all use the dictionary.
 - [ ] Each locale is written naturally rather than copying another locale's text.
+- [ ] Catalogs hardcoded in the script (races, classes, items, enum labels) carry only ids; their names live in every declared language's dictionary block, or the catalog lives in `defaultConfig`. No entry is named in one language only.
 - [ ] Content from `WS.state` is rendered as supplied instead of being translated in the widget.
 - [ ] The App prompt asks the Simulation to write player-visible values in the player's language; values the widget compares or groups by are language-neutral ids, not display text.
 - [ ] Localizable object arrays in `defaultConfig` use stable IDs.
